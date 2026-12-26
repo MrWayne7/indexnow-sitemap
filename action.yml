@@ -1,0 +1,28 @@
+name: IndexNow Sitemap
+description: Send the URLs in your sitemap to IndexNow after a deploy
+branding:
+  icon: send
+  color: green
+inputs:
+  site:
+    description: Site URL, such as https://example.com
+    required: true
+  key:
+    description: Your IndexNow key
+    required: true
+  sitemap:
+    description: Sitemap path or URL
+    default: /sitemap.xml
+  days:
+    description: Only URLs whose lastmod is in the last n days
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SITE: ${{ inputs.site }}
+        INDEXNOW_KEY: ${{ inputs.key }}
+        SITEMAP: ${{ inputs.sitemap }}
+        DAYS: ${{ inputs.days }}
+      run: node "$GITHUB_ACTION_PATH/cli.js" --sitemap="$SITEMAP" --days="$DAYS" -- "$SITE"

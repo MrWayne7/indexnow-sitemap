@@ -1,0 +1,14 @@
+{
+  "name": "indexnow-sitemap",
+  "version": "1.0.0",
+  "description": "Tell Bing, Yandex and other search engines that your pages changed, straight from your sitemap. CLI and GitHub Action, no dependencies.",
+  "main": "index.js",
+  "bin": { "indexnow-sitemap": "cli.js" },
+  "files": ["index.js", "cli.js", "README.es.md"],
+  "engines": { "node": ">=18.3" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["indexnow", "sitemap", "seo", "bing", "cli", "github-action"],
+  "repository": { "type": "git", "url": "git+https://github.com/MrWayne7/indexnow-sitemap.git" },
+  "author": "BASHI (https://github.com/MrWayne7)",
+  "license": "MIT"
+}
